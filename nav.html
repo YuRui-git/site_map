@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的网站导航 · 按用途分类</title>
+<link rel="icon" type="image/jpeg" href="">
+<style>
+  :root{--bg:#f5f6f8;--panel:#fff;--text:#1f2430;--sub:#6b7280;--border:#e4e7ec;--accent:#e11d48;--accent-grad:linear-gradient(180deg,#fb7185,#e11d48);--accent2:#4f46e5;--danger:#e5484d;--blue-bg:#eef3fd;--red-bg:#fdeeee;--shadow:0 1px 3px rgba(0,0,0,.06);--chip:#eef0f5}
+  [data-theme=dark]{--bg:#11131a;--panel:#1b1e28;--text:#e8eaf0;--sub:#9aa1b1;--border:#2c3140;--shadow:0 1px 3px rgba(0,0,0,.3);--chip:#262b38;--danger:#f2555a;--blue-bg:#232b45;--red-bg:#3a2226}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:60px;transition:background .2s,color .2s}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:var(--bg);padding:18px 0 12px;border-bottom:1px solid var(--border)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  h1{font-size:25px;font-weight:750;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+  h1 .site-logo{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--border);flex:none;cursor:pointer;transition:.15s}
+  h1 .site-logo:hover{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
+  #siteName{cursor:pointer;transition:.15s;border-radius:6px;padding:2px 6px;margin:-2px -6px}
+  #siteName:hover{color:var(--accent2);background:var(--chip)}
+  .stats{color:var(--sub);font-size:13px;margin-top:3px}
+  button{font:inherit;font-size:13px;height:32px;padding:0 14px;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:8px;cursor:pointer;transition:.15s;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+  button:hover{border-color:var(--accent2);color:var(--accent2);background:var(--panel)}
+  button:active{transform:translateY(1px)}
+  button svg{width:15px;height:15px;flex:none}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .actions button{height:32px;padding:0 14px;border-radius:8px;background:var(--panel)}
+  .actions button.btn-add{background:var(--accent-grad);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(225,29,72,.28)}
+  .actions button.btn-add:hover{background:var(--accent-grad);border-color:transparent;color:#fff;filter:brightness(1.06);box-shadow:0 2px 8px rgba(225,29,72,.32)}
+  .btn-add{background:var(--accent-grad);border-color:transparent;color:#fff;font-weight:600}
+  .btn-add:hover{background:var(--accent-grad);border-color:transparent;color:#fff;filter:brightness(1.06)}  .search{margin-top:14px;position:relative}
+  .search input{width:100%;padding:12px 16px 12px 42px;font:inherit;font-size:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:10px;outline:none;transition:.15s}
+  .search input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+  .search .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--sub);font-size:16px}
+  .nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+  .nav a{font-size:12px;padding:5px 11px;background:var(--panel);border:1px solid var(--border);border-radius:20px;color:var(--sub);text-decoration:none;transition:.15s;white-space:nowrap}
+  .nav a:hover{border-color:var(--accent2);color:var(--accent2)}
+  .nav a.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .cat{margin-top:32px}
+  .cat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .cat-icon{font-size:26px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--border);border-radius:12px;flex:none}
+  .cat h2{font-size:17px;font-weight:670;display:flex;align-items:center;gap:8px;cursor:pointer}
+  .count{font-size:12px;color:var(--sub);background:var(--chip);padding:1px 9px;border-radius:12px;font-weight:400}
+  .cat-desc{font-size:12px;color:var(--sub);margin-top:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+  .card{position:relative;display:flex;align-items:flex-start;gap:11px;padding:13px 14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;text-decoration:none;color:var(--text);box-shadow:var(--shadow);transition:.15s;min-width:0}
+  .card:hover{border-color:var(--accent2);transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+  @keyframes cardFlash{0%{box-shadow:0 0 0 3px var(--accent),0 0 18px var(--accent2);border-color:var(--accent)}100%{box-shadow:var(--shadow);border-color:var(--border)}}
+  .card.flash{animation:cardFlash 1.6s ease-out 2}
+  .favicon{flex:none;width:32px;height:32px;border-radius:8px;background:var(--chip);color:var(--accent2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;overflow:hidden;border:1px solid var(--border)}
+  .favicon img{width:100%;height:100%;object-fit:contain;padding:4px;display:block}
+  .card-actions{display:flex;align-items:center;gap:1px;flex:none;margin-left:auto;align-self:flex-start}
+  .edit-extra{display:flex;flex-direction:column;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+  .edit-extra button{width:100%;min-height:46px;font-size:14px;font-weight:600;border-radius:10px}
+  #btnFavToggle{background:var(--blue-bg);border-color:#a7c0f0;color:var(--accent2)}
+  #btnFavToggle:hover{background:var(--blue-bg);border-color:var(--accent2);color:var(--accent2)}
+  #btnFavToggle.on{background:var(--chip);border-color:var(--border);color:var(--text)}
+  #btnFavToggle.on:hover{border-color:var(--accent2);color:var(--accent2);background:var(--chip)}
+  .btn-danger{background:var(--red-bg);border-color:#eeb9b9;color:var(--danger);font-weight:600}
+  .btn-danger:hover{background:var(--red-bg);border-color:var(--danger);color:var(--danger)}
+  .modal-btns button{min-width:88px;height:38px;padding:0 18px;font-weight:600;border-radius:9px}
+  .modal-btns .btn-add{box-shadow:0 1px 2px rgba(225,29,72,.28)}
+  .del{font-size:12px;color:var(--sub);opacity:.4;cursor:pointer;padding:2px 4px;border-radius:5px;user-select:none}
+  .del:hover{opacity:1;color:var(--accent);background:var(--chip)}
+  .favicon.noicon::before{content:attr(data-letter);font-weight:700}
+  .fav-empty{grid-column:1/-1;color:var(--sub);font-size:13px;padding:20px;text-align:center;border:1px dashed var(--border);border-radius:10px}
+  /* Google 首页风格：圆形快捷方式 */
+  .fav-grid{display:flex;flex-wrap:wrap;gap:18px 12px;padding:6px 2px}
+  .fav-item{position:relative;width:108px;display:flex;flex-direction:column;align-items:center;gap:9px;text-decoration:none;color:var(--text);border-radius:12px;padding:7px 5px;transition:.15s}
+  .fav-item:hover{background:var(--chip)}
+  .fav-icon{width:78px;height:78px;border-radius:50%;background:var(--panel);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:var(--shadow);transition:.15s;flex:none}
+  .fav-item:hover .fav-icon{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.10)}
+  .fav-icon .favicon{width:100%;height:100%;border:0;border-radius:50%;background:transparent;font-size:26px}
+  .fav-icon .favicon img{padding:12px}
+  .fav-icon .favicon.noicon::before{content:attr(data-letter);font-size:26px}
+  .fav-name{font-size:12px;text-align:center;line-height:1.3;max-width:108px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fav-item .edit{position:absolute;top:3px;right:8px;font-size:14px;opacity:0;padding:3px 6px;background:var(--panel);border:1px solid var(--border)}
+  .fav-item:hover .edit{opacity:.75}
+  .fav-item .edit:hover{opacity:1}
+  .fav-item.dragging{opacity:.4}
+  .fav-item.drop-before{box-shadow:-3px 0 0 var(--accent)}
+  .fav-item.drop-after{box-shadow:3px 0 0 var(--accent)}
+  [data-size=s] .fav-item{width:88px}
+  [data-size=s] .fav-icon{width:62px;height:62px}
+  [data-size=s] .fav-icon .favicon img{padding:10px}
+  [data-size=l] .fav-item{width:134px}
+  [data-size=l] .fav-icon{width:104px;height:104px}
+  [data-size=l] .fav-icon .favicon img{padding:17px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal.show{display:flex}
+  .modal-box{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:24px;width:100%;max-width:420px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .modal-box h3{font-size:17px;margin-bottom:18px}
+  .modal-box label{display:block;font-size:12px;color:var(--sub);margin-bottom:12px}
+  .modal-box input,.modal-box select{display:block;width:100%;margin-top:5px;padding:10px 12px;font:inherit;font-size:14px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);outline:none}
+  .modal-box input:focus,.modal-box select:focus{border-color:var(--accent2)}
+  .modal-btns{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+  .logo-picker{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .logo-picker img.site-logo{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid var(--border);flex:none}
+  .logo-picker button{height:32px}
+  .logo-picker .btn-ghost{background:var(--panel);color:var(--sub)}
+  #sizeSel{font:inherit;font-size:13px;height:100%;padding:0 4px 0 0;border:none;background:transparent;color:var(--text);border-radius:0;cursor:pointer;outline:none;appearance:none;-webkit-appearance:none;font-weight:500}
+  .size-label{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--border);background:var(--panel);border-radius:8px;color:var(--sub);font-size:13px;font-weight:500;cursor:pointer;transition:.15s}
+  .size-label:hover{border-color:var(--accent2)}
+  .size-label svg{width:15px;height:15px;flex:none}
+  .size-label svg.caret{width:12px;height:12px;color:var(--sub)}
+  [data-size=s] .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:7px}
+  [data-size=s] .card{padding:8px 10px}
+  [data-size=s] .favicon{width:26px;height:26px}
+  [data-size=s] .fav-icon .favicon{width:100%;height:100%}
+  [data-size=s] .title{font-size:12px}
+  [data-size=s] .desc{font-size:11px}
+  [data-size=l] .grid{grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:14px}
+  [data-size=l] .card{padding:16px 18px}
+  [data-size=l] .favicon{width:40px;height:40px}
+  [data-size=l] .fav-icon .favicon{width:100%;height:100%}
+  [data-size=l] .title{font-size:15px}
+  [data-size=l] .desc{font-size:13px}
+  .cat-head{cursor:grab}
+  .cat-head:active{cursor:grabbing}
+  .cat-title-wrap{min-width:0}
+  .fold{display:inline-block;transition:transform .15s;color:var(--sub);font-size:12px}
+  .cat.folded .fold{transform:rotate(-90deg)}
+  .cat.folded .grid{display:none}
+  .cat.folded .fav-grid{display:none}
+  .drag-hint{margin-left:auto;color:var(--sub);opacity:.3;font-size:17px;user-select:none}
+  .cat-ops{display:inline-flex;margin-left:6px;gap:5px;align-items:center;flex:none;opacity:.7;transition:opacity .15s}
+  .cat-head:hover .cat-ops{opacity:1}
+  .cat-op{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--panel);border-radius:7px;color:var(--sub);cursor:pointer;transition:.15s;flex:none}
+  .cat-op:hover{border-color:var(--accent2);color:var(--accent2);background:var(--blue-bg)}
+  .cat-op.del:hover{border-color:var(--danger);color:var(--danger);background:var(--red-bg)}
+  .cat.drop-before{box-shadow:0 -3px 0 var(--accent)}
+  .cat.drop-after{box-shadow:0 3px 0 var(--accent)}
+  .cat.dragging{opacity:.4}
+  .edit{font-size:18px;color:var(--sub);opacity:.55;cursor:pointer;padding:3px 6px;border-radius:6px;user-select:none}
+  .edit:hover{opacity:1;color:var(--accent2);background:var(--chip)}
+  .edit:hover{opacity:1;color:var(--accent2);background:var(--chip)}
+  .info{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .title{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .desc{font-size:12px;color:var(--text);opacity:.72;line-height:1.4;display:none}
+  .domain{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .empty{text-align:center;color:var(--sub);padding:60px 0;display:none}
+  .add-cat-btn{margin-top:24px;width:100%;height:46px;border:1px dashed var(--border);background:transparent;color:var(--sub);font-weight:500;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
+  .add-cat-btn:hover{border-color:var(--accent2);color:var(--accent2);background:var(--panel)}
+  .add-cat-btn svg{width:16px;height:16px}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:50px;padding-top:20px;border-top:1px solid var(--border)}
+  @media(max-width:640px){h1{font-size:20px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div>
+      <h1><img class="site-logo" id="siteLogo" src="" alt="logo" data-act="openSettings" title="点击自定义网站名和头像"><span id="siteName" data-act="openSettings" title="点击自定义网站名和头像">我的网站导航</span></h1>
+      <div class="stats" id="statsLine">0 个网站 · 0 类 · 按用途整理 · 2026-12-03 19:14</div>
+    </div>
+    <div class="actions">
+      <label class="size-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <select id="sizeSel" data-act="setSize" title="卡片显示尺寸">
+          <option value="s">紧凑</option><option value="m">标准</option><option value="l">宽松</option>
+        </select>
+        <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </label>
+      <button class="btn-add" data-act="openAdd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>新增网站</button>
+      <button data-act="exportData" title="备份常用网站和自己新增的网站"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 8l5-5 5 5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg>导出</button>
+      <button data-act="importFile" title="支持备份 JSON，也支持 Chrome / Edge 导出的书签 HTML（自动分类、去重）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20v-1a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v1"/></svg>导入</button>
+      <input type="file" id="importFile" accept=".json,.html,.htm" style="display:none">
+      <button data-act="toggleTheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>切换主题</button>
+      <button data-act="openSettings" title="自定义网站名称和头像"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>设置</button>
+    </div>
+  </div>
+  <div class="search"><span class="icon">🔍</span><input id="q" type="text" placeholder="搜索网站名称、用途或域名…" autocomplete="off"></div>
+  <nav class="nav" id="nav"></nav>
+</div></header>
+
+<div class="wrap" id="content">
+    <section class="cat" id="cat-fav">
+      <div class="cat-head" draggable="true">
+        <span class="cat-icon">⭐</span>
+        <div class="cat-title-wrap"><h2 data-act="toggleFold" data-cat="cat-fav"><span class="fold">▾</span> 常用网站 <span class="count" id="favCount">0</span></h2><p class="cat-desc">在网站卡片的 ✎ 编辑里点「加入常用」，原位置会自动收起</p></div>
+        <span class="drag-hint" title="按住拖动排序">⠿</span>
+      </div>
+      <div class="fav-grid" id="favGrid"></div>
+    </section>
+    <section class="cat" id="cat-other">
+      <div class="cat-head" draggable="true">
+        <span class="cat-icon">📌</span>
+        <div class="cat-title-wrap"><h2 data-act="toggleFold" data-cat="cat-other"><span class="fold">▾</span> 其他 / 待整理 <span class="count">0</span></h2><p class="cat-desc">零散的搜索记录与暂时归不类的页面</p></div>
+        <span class="drag-hint" title="按住拖动排序">⠿</span>
+      </div>
+      <div class="grid">
+      </div>
+    </section>
+  <button class="add-cat-btn" data-act="openAddCat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>新建分类</button>
+  <div class="empty" id="empty">没有匹配的网站</div>
+</div>
+
+<footer>数据来源：Chrome 书签 · 按用途重新分类并标注 · 常用网站与新增项保存在本浏览器</footer>
+
+<div class="modal" id="editModal">
+  <div class="modal-box">
+    <h3>✎ 修改网站信息</h3>
+    <label>显示名称<input id="editName" type="text" maxlength="60"></label>
+    <label>网址<input id="editUrl" type="text" maxlength="500" placeholder="https://example.com"></label>
+    <label>备注说明<input id="editDesc" type="text" maxlength="100"></label>
+    <label>放到哪个分类<select id="editCat"></select></label>
+    <label id="editCatNameWrap" style="display:none">新分类名称<input id="editCatName" type="text" placeholder="例如：我的工具箱" maxlength="24"></label>
+    <div class="edit-extra">
+      <button id="btnFavToggle" data-act="toggleFavFromEdit">⭐ 加入常用</button>
+      <button class="btn-danger" data-act="removeSite">🗑 删除网站</button>
+    </div>
+    <div class="modal-btns">
+      <button data-act="closeEdit">取消</button>
+      <button class="btn-add" data-act="saveEdit">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3>➕ 新增网站</h3>
+    <label>网站名称<input id="newName" type="text" placeholder="例如：GitHub" maxlength="60"></label>
+    <label>网址<input id="newUrl" type="text" placeholder="https://example.com"></label>
+    <label>这是干什么的<input id="newDesc" type="text" placeholder="一句话说明用途" maxlength="80"></label>
+    <label>放到哪个分类<select id="newCat"></select></label>
+    <label id="newCatNameWrap" style="display:none">新分类名称<input id="newCatName" type="text" placeholder="例如：我的工具箱" maxlength="24"></label>
+    <div class="modal-btns">
+      <button data-act="closeAdd">取消</button>
+      <button class="btn-add" data-act="addSite">添加</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="addCatModal">
+  <div class="modal-box">
+    <h3>📁 新建分类</h3>
+    <label>分类名称<input id="addCatName" type="text" placeholder="例如：我的工具箱" maxlength="24"></label>
+    <label>一句话说明<input id="addCatDesc" type="text" placeholder="这个分类放什么（可选）" maxlength="60"></label>
+    <div class="modal-btns">
+      <button data-act="closeAddCat">取消</button>
+      <button class="btn-add" data-act="saveAddCat">创建</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="renameCatModal">
+  <div class="modal-box">
+    <h3>✏️ 重命名分类</h3>
+    <label>分类名称<input id="renameCatName" type="text" placeholder="新的分类名称" maxlength="24"></label>
+    <label>一句话说明<input id="renameCatDesc" type="text" placeholder="这个分类放什么（可选）" maxlength="60"></label>
+    <div class="modal-btns">
+      <button data-act="closeRenameCat">取消</button>
+      <button class="btn-add" data-act="saveRenameCat">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="deleteCatModal">
+  <div class="modal-box">
+    <h3>🗑 删除分类</h3>
+    <p style="font-size:13px;color:var(--sub);line-height:1.6;margin-bottom:6px">确定删除分类「<b id="delCatName" style="color:var(--text)"></b>」吗？</p>
+    <p style="font-size:13px;color:var(--sub);line-height:1.6">该分类下共有 <b id="delCatCount" style="color:var(--text)">0</b> 个网站。</p>
+    <div class="modal-btns" style="flex-direction:column;gap:8px;align-items:stretch">
+      <button class="btn-add" data-act="confirmDeleteCat:true">保留网站，移到「其他 / 待整理」</button>
+      <button style="border-color:var(--danger);color:var(--danger)" data-act="confirmDeleteCat:false">不保留，连同网站和浏览器收藏一起删除</button>
+      <button data-act="closeDeleteCat">取消</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="settingsModal">
+  <div class="modal-box">
+    <h3>⚙ 网站设置</h3>
+    <label>网站名称<input id="setSiteName" type="text" placeholder="我的网站导航" maxlength="40"></label>
+    <label>网站头像
+      <div class="logo-picker">
+        <img id="setLogoPreview" class="site-logo" src="" alt="预览">
+        <button type="button" data-act="setLogoFile">更换头像</button>
+        <button type="button" class="btn-ghost" data-act="clearLogo">恢复默认</button>
+        <input type="file" id="setLogoFile" accept="image/*" style="display:none">
+      </div>
+    </label>
+    <div class="modal-btns">
+      <button data-act="closeSettings">取消</button>
+      <button class="btn-add" data-act="saveSettings">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
